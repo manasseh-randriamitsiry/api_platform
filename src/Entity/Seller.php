@@ -11,6 +11,7 @@ use App\Repository\SellerRepository;
 use Carbon\Carbon;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 use function Symfony\Component\String\u;
 
@@ -46,6 +47,13 @@ class Seller
         SearchFilter::class,
         strategy:'partial',
     )]
+    #[Assert\NotBlank(message: 'Name should not be blank')]
+    #[Assert\Length(
+        min: 4,
+        minMessage: 'Name should be at least {{ limit }} characters long',
+        max: 50,
+        maxMessage: 'Name should not be longer than {{ limit }} characters',
+    )]
     private ?string $name = null;
 
     #[ORM\Column(length: 255)]
@@ -54,18 +62,32 @@ class Seller
         SearchFilter::class,
         strategy:'partial',
     )]
+    #[Assert\NotBlank(message:'Description should not be blank')]
     private ?string $decription = null;
 
     #[ORM\Column]
     #[Groups(['seller:read', 'seller:write'])]
-    private ?int $age = null;
+    #[Assert\GreaterThanOrEqual(
+        value: 18,
+        message: 'Age should be at least {{ compared_value }} years old',
+    )]
+
+    private ?int $age = 18;
 
     #[ORM\Column]
     #[Groups(['seller:read', 'seller:write'])]
     #[ApiFilter(
         RangeFilter::class,
     )]
-    private ?int $rating = null;
+    #[Assert\GreaterThanOrEqual(
+        value: 1,
+        message: 'Rating should be at least {{ compared_value }}',
+    )]
+    #[Assert\LessThanOrEqual(
+        value: 5,
+        message: 'Rating should be at most {{ compared_value }}',
+    )]
+    private ?int $rating = 1;
 
     #[ORM\Column]
     #[Groups(['seller:read', 'seller:write'])]

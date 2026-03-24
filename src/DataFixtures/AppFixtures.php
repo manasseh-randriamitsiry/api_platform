@@ -11,7 +11,9 @@ class AppFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        SellerFactory::createMany(40);
         UserFactory::createMany(10);
+        SellerFactory::createMany(40, function() {
+            return ['owner' => UserFactory::random()];
+        });
     }
 }

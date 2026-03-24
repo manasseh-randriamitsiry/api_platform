@@ -101,6 +101,11 @@ class Seller
     #[Groups(['seller:read'])]
     private ?\DateTimeImmutable $hiringDate = null;
 
+    #[ORM\ManyToOne(inversedBy: 'sellers')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Groups(['seller:read', 'seller:write'])]
+    private ?User $owner = null;
+
     public function __construct()
     {
         $this->hiringDate = new \DateTimeImmutable();
@@ -190,5 +195,17 @@ class Seller
     public function getHiringDateAgo(): string
     {
         return Carbon::parse($this->hiringDate)->diffForHumans();
+    }
+
+    public function getOwner(): ?User
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?User $owner): static
+    {
+        $this->owner = $owner;
+
+        return $this;
     }
 }

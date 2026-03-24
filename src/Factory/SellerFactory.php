@@ -39,6 +39,7 @@ final class SellerFactory extends PersistentProxyObjectFactory
             'isAdmin' => self::faker()->boolean(),
             'name' => self::faker()->text(40),
             'rating' => self::faker()->numberBetween(1, 5),
+            'owner' => UserFactory::new(),
         ];
     }
 

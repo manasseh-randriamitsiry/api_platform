@@ -7,6 +7,11 @@ use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Put;
 use App\Repository\SellerRepository;
 use Carbon\Carbon;
 use Doctrine\ORM\Mapping as ORM;
@@ -28,6 +33,15 @@ use function Symfony\Component\String\u;
         'jsonhal' => ['application/json+hal'],
         'csv' => ['text/csv'],
     ],
+    operations: [
+        new GetCollection(),
+        new Post(),
+        new Get(
+            normalizationContext: ['groups' => ['seller:read', 'seller:item:get']]
+        ),
+        new Put(),
+        new Delete(),
+    ]
 )]
 
 #[ApiFilter(
